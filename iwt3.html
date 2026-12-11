@@ -1,0 +1,56 @@
+<html lang="en">
+    <head>
+        <title>
+            Document
+        </title>
+        <style>
+            .container{
+                width:500px;
+                height:500px;
+                background-color:rgb(128, 194, 208);
+                display: inline-flex;
+                align-content: center;
+                justify-content: center;
+            }
+            #box1{
+                width:100px;
+                height:100px;
+                background-color: red;
+                order: 1;
+                flex-grow: 2;
+                flex-shrink: 3;
+                flex-basis:200px ;
+
+            }
+            #box2{
+                width:100px;
+                height:100px;
+                background-color: rgb(52, 184, 19);
+                flex-grow: 2;
+                flex-shrink: 3;
+            }
+            #box3{
+                width:100px;
+                height:100px;
+                background-color: rgb(244, 86, 7);
+                flex-grow: 1;
+                flex-shrink: 3;
+            }
+            #box4{
+                width:100px;
+                height:100px;
+                background: yellow;
+                flex-grow: 1;
+                flex-shrink: 3;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+        <div id="box1">Box 1</div>
+        <div id="box2">Box 2</div>
+        <div id="box3">Box 3</div>     
+        <div id="box4">Box 4</div> 
+        </div>  
+    </body>
+</html>

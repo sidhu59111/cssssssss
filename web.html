@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beginner Friendly Static Dashboard</title>
+    
+    <style>
+        /* =========================================
+           GLOBAL STYLES (Applies to the whole page)
+           ========================================= */
+        body {
+            /* Remove default browser margins */
+            margin: 0; 
+            padding: 0;
+            /* Use a basic sans-serif font */
+            font-family: Arial, sans-serif; 
+            /* Main dark background color for the whole page */
+            background-color: #12141d; 
+            /* Make text white by default */
+            color: #ffffff; 
+        }
+
+        /* The main wrapper that holds everything */
+        .app-container {
+            /* Flexbox puts the sidebar and main area side-by-side */
+            display: flex; 
+            /* Make the app take up the full height of the screen */
+            height: 100vh; 
+        }
+
+        /* =========================================
+           SIDEBAR STYLES
+           ========================================= */
+        .sidebar {
+            width: 250px; /* Fixed width for the sidebar */
+            background-color: #1a1d27; /* Slightly lighter dark color for contrast */
+            border-right: 1px solid #2a2e39; /* Line separating sidebar from main area */
+            /* Flex column stacks the logo, links, and footer on top of each other */
+            display: flex; 
+            flex-direction: column; 
+        }
+
+        /* Logo Area at the top of the sidebar */
+        .logo-section {
+            padding: 24px;
+            border-bottom: 1px solid #2a2e39;
+            display: flex; /* Put icon and text side-by-side */
+            align-items: center; 
+        }
+
+        /* The purple box behind the logo icon */
+        .logo-box {
+            width: 32px;
+            height: 32px;
+            background-color: #6366f1; /* Purple/Blue color */
+            border-radius: 8px; /* Rounded corners */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 12px; /* Space between icon and text */
+        }
+
+        /* Main logo text */
+        .logo-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 0; /* Remove default margin */
+        }
+
+        /* Subtitle below logo */
+        .logo-subtitle {
+            font-size: 12px;
+            color: #8b92a5; /* Gray color for secondary text */
+            margin: 0;
+        }
+
+        /* Navigation menu section */
+        .nav-menu {
+            padding: 24px 16px;
+        }
+
+        /* Small gray heading for menu sections (MAIN, ACTIONS) */
+        .nav-heading {
+            font-size: 11px;
+            color: #8b92a5;
+            font-weight: bold;
+            margin-bottom: 10px;
+            padding-left: 8px;
+        }
+
+        /* Individual static items in the sidebar (previously links) */
+        .nav-item {
+            display: flex; /* Align icon and text horizontally */
+            align-items: center;
+            padding: 10px 8px;
+            color: #8b92a5; /* Gray text by default */
+            font-size: 14px;
+            border-radius: 6px;
+            margin-bottom: 5px; /* Space between items */
+        }
+
+        /* The specific style for the active (selected) menu item */
+        .nav-item-active {
+            background-color: #2a2e39; /* Highlight background */
+            color: #ffffff; /* Turn text white */
+        }
+
+        /* Space icons from the text in the menu items */
+        .nav-icon {
+            width: 18px;
+            height: 18px;
+            margin-right: 12px;
+            fill: #8b92a5; /* Gray icon color */
+        }
+
+        /* Make active item icon white */
+        .nav-item-active .nav-icon {
+            fill: #ffffff; 
+        }
+
+        /* Version number at the very bottom of the sidebar */
+        .sidebar-footer {
+            margin-top: auto; /* Pushes the footer to the bottom */
+            padding: 24px;
+            text-align: center;
+            color: #8b92a5;
+            font-size: 12px;
+            border-top: 1px solid #2a2e39;
+        }
+
+
+        /* =========================================
+           MAIN AREA (Header + Content)
+           ========================================= */
+        .main-area {
+            flex: 1; /* Takes up all remaining space to the right of sidebar */
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto; /* Add scrollbar if content is too long */
+        }
+
+        /* Top Header */
+        .top-header {
+            padding: 24px 32px;
+            background-color: #1a1d27;
+            border-bottom: 1px solid #2a2e39;
+            display: flex; /* Put title and fake button side-by-side */
+            justify-content: space-between; /* Push title to left, button shape to right */
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 20px;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .header-subtitle {
+            font-size: 13px;
+            color: #8b92a5;
+            margin: 5px 0 0 0;
+        }
+
+        /* Purple "Add Student" Box (looks like a button but is just a static box) */
+        .fake-button {
+            background-color: #6366f1; /* Purple/Blue box */
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+
+        /* =========================================
+           DASHBOARD CONTENT (Cards and Charts)
+           ========================================= */
+        .dashboard-content {
+            padding: 32px;
+        }
+
+        /* Container for the 4 top summary cards */
+        .four-cards-grid {
+            display: flex; /* Put cards side-by-side */
+            justify-content: space-between;
+            gap: 20px; /* Space between the cards */
+            margin-bottom: 24px;
+        }
+
+        /* Style for a single small summary card */
+        .small-card {
+            background-color: #1e212b; /* Card background color */
+            border: 1px solid #2a2e39; /* Card border */
+            border-radius: 12px;
+            padding: 20px;
+            width: 25%; /* Each card takes up 1/4th of the space */
+        }
+
+        /* Gray heading inside the small card */
+        .card-heading {
+            color: #8b92a5;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-heading svg {
+            width: 14px;
+            height: 14px;
+            fill: #8b92a5;
+            margin-right: 8px;
+        }
+
+        /* Small colored lines (dashes) inside the cards */
+        .dash-blue {
+            width: 12px;
+            height: 3px;
+            background-color: #6366f1; /* Purple/Blue */
+            margin-bottom: 10px;
+            border-radius: 2px;
+        }
+
+        .dash-green {
+            width: 12px;
+            height: 3px;
+            background-color: #10b981; /* Green */
+            margin-bottom: 10px;
+            border-radius: 2px;
+        }
+
+        .dash-orange {
+            width: 12px;
+            height: 3px;
+            background-color: #f59e0b; /* Orange */
+            margin-bottom: 10px;
+            border-radius: 2px;
+        }
+
+        /* Text below the dash */
+        .card-bottom-text {
+            font-size: 12px;
+            color: #8b92a5;
+        }
+
+        /* Container for the 2 large bottom cards */
+        .two-cards-grid {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Style for the large chart cards */
+        .large-card {
+            background-color: #1e212b;
+            border: 1px solid #2a2e39;
+            border-radius: 12px;
+            padding: 20px;
+            width: 50%; /* Each takes up exactly half the space */
+            height: 200px; /* Make them taller to fit charts later */
+        }
+
+        .large-card-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin: 0;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Everything goes inside this main wrapper -->
+    <div class="app-container">
+
+        <!-- ================= SIDEBAR ================= -->
+        <div class="sidebar">
+            
+            <!-- Top left logo area -->
+            <div class="logo-section">
+                <div class="logo-box">
+                    <!-- Simple white square icon for logo -->
+                    <svg style="width:16px; height:16px; fill:#fff;" viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3z"/></svg>
+                </div>
+                <div>
+                    <p class="logo-title">EduManage</p>
+                    <p class="logo-subtitle">Institute Portal</p>
+                </div>
+            </div>
+
+            <!-- Main Menu Section (No links, just static divs) -->
+            <div class="nav-menu">
+                <div class="nav-heading">MAIN</div>
+                
+                <!-- Active Item (Dashboard) -->
+                <div class="nav-item nav-item-active">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                    Dashboard
+                </div>
+                
+                <!-- Inactive Item (All Students) -->
+                <div class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    All Students
+                </div>
+            </div>
+
+            <!-- Actions Menu Section (No links, just static divs) -->
+            <div class="nav-menu" style="padding-top: 0;">
+                <div class="nav-heading">ACTIONS</div>
+                
+                <div class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    Add Student
+                </div>
+            </div>
+
+            <!-- Bottom version number -->
+            <div class="sidebar-footer">
+                v1.0
+            </div>
+        </div>
+
+
+        <!-- ================= MAIN AREA ================= -->
+        <div class="main-area">
+            
+            <!-- Top Header -->
+            <div class="top-header">
+                <div>
+                    <h2 class="header-title">Dashboard</h2>
+                    <p class="header-subtitle">Overview of your institute</p>
+                </div>
+                <!-- Fake static button (just a div) -->
+                <div class="fake-button">
+                    + Add Student
+                </div>
+            </div>
+
+            <!-- Inner Page Content -->
+            <div class="dashboard-content">
+                
+                <!-- ROW 1: Four small statistics cards -->
+                <div class="four-cards-grid">
+                    
+                    <!-- Card 1: Total Students -->
+                    <div class="small-card">
+                        <div class="card-heading">
+                            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                            TOTAL STUDENTS
+                        </div>
+                        <div class="dash-blue"></div>
+                        <div class="card-bottom-text">Enrolled</div>
+                    </div>
+
+                    <!-- Card 2: Active -->
+                    <div class="small-card">
+                        <div class="card-heading">
+                            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            ACTIVE
+                        </div>
+                        <div class="dash-green"></div>
+                        <div class="card-bottom-text">Currently studying</div>
+                    </div>
+
+                    <!-- Card 3: Courses -->
+                    <div class="small-card">
+                        <div class="card-heading">
+                            <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+                            COURSES
+                        </div>
+                        <div class="dash-blue"></div>
+                        <div class="card-bottom-text">Unique programs</div>
+                    </div>
+
+                    <!-- Card 4: Inactive -->
+                    <div class="small-card">
+                        <div class="card-heading">
+                            <svg viewBox="0 0 24 24"><path d="M11 15h2v2h-2zm0-8h2v6h-2zm.99-5C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2z"/></svg>
+                            INACTIVE
+                        </div>
+                        <div class="dash-orange"></div>
+                        <div class="card-bottom-text">Inactive students</div>
+                    </div>
+
+                </div>
+
+                <!-- ROW 2: Two large chart cards -->
+                <div class="two-cards-grid">
+                    
+                    <!-- Left Large Card -->
+                    <div class="large-card">
+                        <p class="large-card-title">Students by Course</p>
+                    </div>
+
+                    <!-- Right Large Card -->
+                    <div class="large-card">
+                        <p class="large-card-title">Students by Duration</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>
+        document
+    </title>
+    <style>
+        body {
+            background-color: red;
+        }
+
+        @media only screen and (orientation: portrait) {
+            body {
+                border: 2px solid purple;
+
+            }
+        }
+
+        /* .boxes {
+            flex-direction: column;
+        } */
+
+        .boxes {
+            display: flex;
+        }
+
+        .box {
+
+            width: 344px;
+            height: 344px;
+            background: steelblue;
+            padding: 3px;
+            margin: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        Hey I am a red body guy
+    </div>
+    <div class="boxes">
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Student Profile</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5fb;
+            color: #334972;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: #101d48;
+            padding: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: rgb(43, 54, 92);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(
+                110deg, #06206e, #079b9e
+            );
+            color: rgba(255, 255, 255, 0.973);
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        header h1 {
+            margin: 0 0 15px;
+            font-size: 34px;
+        }
+
+        header p {
+            font-size: 14px;
+        }
+
+        /* Profile Card */
+        .container {
+            width: 90%;
+            max-width: 650px;
+            margin: 30px auto;
+        }
+
+        .card {
+            position: relative;
+            background: white;
+            border: 1px solid #ccd5e3;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .avatar {
+            width: 65px;
+            height: 80px;
+            background: #079fa5;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: #e87979;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .info {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .description {
+            font-size: 13px;
+        }
+
+        /* Skill Buttons */
+        .skills {
+            display: flex;
+            gap: 8px;
+        }
+
+        .skills span {
+            background: #edf3fa;
+            border: 1px solid #d9e2ee;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+        }
+
+        /* Top Button */
+        .top {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            background: #1754e8;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 14px 20px;
+            cursor: pointer;
+        }
+
+        .top:hover {
+            background: #1045c8;
+        }
+        
+        /* Profile Card */
+        .container2 {
+            width: 90%;
+            max-width: 650px;
+            margin: 30px auto;
+        }
+
+        .card {
+            position: relative;
+            background: white;
+            border: 1px solid #ccd5e3;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .info {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .box {
+            border: 1px solid #71717a;
+            border-radius: 8px;
+            padding: 24px;
+            max-width: 500px;
+            font-family: Arial, sans-serif;
+        }
+        h2{
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+        p{
+            color: #333;
+            font-size: 14px;
+            margin: 12px 0;
+         .content-box {
+            box-sizing: border-box;       /* Keeps total width at exactly 200px */
+            width: 200px;
+            padding: 20px;
+            border: 5px solid #15803d;    /* Green border */
+            background-color: #dcfce7;    /* Light green background */
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        }
+        .description {
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <nav>
+        <a href="#top">Home</a>
+        <a href="#about">About</a>
+        <a href="#design">Design</a>
+        <a href="#profile">Cards</a>
+    </nav>
+
+    <header id="design">
+        <h1>My Student Profile</h1>
+        <p>
+            Practicing Bootstrap, Icons, Margins, Padding,
+            Box Model, Display and Positioning
+        </p>
+    </header>
+
+    <div class="container" id="about">
+        <div class="card" id="profile">
+
+            <span class="badge">NEW</span>
+
+            <div class="avatar">A</div>
+
+            <h2>Aman Sharma</h2>
+
+            <p class="info">
+                Course: BCA | Semester: 1
+            </p>
+
+            <p class="description">
+                I am learning how to design web pages
+                with HTML and CSS.
+            </p>
+
+            <div class="skills">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>UI</span>
+            </div>
+
+        </div>
+    </div>
+    <div class="container2" id="about">
+        <div class="card" id="profile">
+            <h2>Box Model</h2>
+
+            <p class="info">
+                The green box has width 200px, padding 20px and border 5px
+            </p>
+
+            <p class="description">
+                I am learning how to design web pages
+                with HTML and CSS.
+            </p>
+        </div>
+    </div>
+
+    <button class="top"
+        onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        Top ↑
+    </button>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        margin: 0%;
+        padding: 0%;
+      }
+      .maincontainer {
+        border: 5px solid skyblue;
+        display: flex;
+        width: 99.3vw;
+        height: 98.5vh;
+      }
+      .OneContainer {
+        border: 3px solid #000;
+        width: 49%;
+        height: 98vh;
+        background: #e65c00; /* fallback for old browsers */
+        background: -webkit-linear-gradient(
+          to right,
+          #f9d423,
+          #e65c00
+        ); /* Chrome 10-25, Safari 5.1-6 */
+        background: linear-gradient(
+          to right,
+          #f9d423,
+          #e65c00
+        ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+        font-family:
+          "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+        font-size: 2rem;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .TwoContainer {
+        border: 3px solid #000;
+        width: 50%;
+        height: 98vh;
+        background-image: url("https://i.pinimg.com/1200x/e5/9b/82/e59b82d1bcca132d9af3463ad59e2226.jpg");
+        background-repeat: no-repeat;
+        background-position: center top;
+        background-size: cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family:
+          "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+        font-size: 2rem;
+        color: #fff;
+      }
+      .leftText {
+        border: 1px solid #000;
+        width: 50%;
+        margin: 200px auto;
+        padding: 50px;
+        background-color: rgba(105, 102, 102, 0.447);
+        border-radius: 15px;
+      }
+      .rightSide {
+        border: 1px solid #000;
+        width: 50%;
+        margin: 200px auto;
+        padding: 50px;
+        background-color: rgba(105, 102, 102, 0.447);
+        border-radius: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="maincontainer">
+      <div class="OneContainer">
+        <div class="leftText">This Is Left Side Of An Gradient!!!</div>
+      </div>
+      <div class="TwoContainer">
+        <div class="rightSide">This is A Spider Man From Right Side</div>
+      </div>
+    </div>
+  </body>
+</html>
