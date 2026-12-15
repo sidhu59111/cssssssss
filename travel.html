@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Agency - Dream Destinations</title>
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= RESET & BASE STYLES ================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: #333333;
+      background-color: #ffffff;
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= HEADER STYLES ================= */
+    .top-bar {
+      background-color: #164194; /* Deep Royal Blue */
+      color: #ffffff;
+      padding: 16px 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .top-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .utility-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .find-us {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .find-us i {
+      color: #f39c12;
+    }
+
+    /* Top Search Box */
+    .search-box {
+      display: flex;
+      align-items: center;
+      background-color: #ffffff;
+      border-radius: 3px;
+      overflow: hidden;
+      height: 26px;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      padding: 0 10px;
+      font-size: 12px;
+      width: 150px;
+      color: #333;
+    }
+
+    .search-box button {
+      border: none;
+      background: transparent;
+      color: #666;
+      padding: 0 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .toll-free {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .toll-free span {
+      font-weight: 700;
+    }
+
+    /* Main Navigation */
+    .main-nav {
+      background-color: #ffffff;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: flex-start;
+      gap: 28px;
+      padding: 14px 0;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 700;
+      color: #2b3a4a;
+      letter-spacing: 0.5px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #164194;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      position: relative;
+      height: 460px;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-overlay {
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 20, 45, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-content {
+      width: 100%;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-title {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 24px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Pill-Shaped Search Filter Bar */
+    .tour-search-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(4px);
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 5px;
+      border-radius: 50px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .select-wrapper {
+      flex: 1;
+      position: relative;
+      border-right: 1px solid #d0d7de;
+    }
+
+    .select-wrapper:last-of-type {
+      border-right: none;
+    }
+
+    .select-wrapper select {
+      width: 100%;
+      padding: 12px 20px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      color: #444;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .btn-find {
+      background-color: #f39c12; /* Warm Orange/Gold */
+      color: #ffffff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-find:hover {
+      background-color: #e08e0b;
+    }
+
+    /* ================= BEST OFFERS SECTION ================= */
+    .best-offers {
+      padding: 55px 0 70px;
+      background-color: #f8f9fa;
+      text-align: center;
+    }
+
+    .section-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #2b3a4a;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      font-size: 12px;
+      font-weight: 600;
+      color: #7f8c8d;
+      letter-spacing: 0.8px;
+      margin-bottom: 35px;
+    }
+
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .offer-card {
+      background: #ffffff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+      text-align: left;
+    }
+
+    .offer-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .offer-info {
+      padding: 15px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .offer-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #2b3a4a;
+    }
+
+    .offer-info .price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f39c12;
+    }
+
+    /* ================= RESPONSIVE DESIGN ================= */
+    @media (max-width: 768px) {
+      .top-bar-inner {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .top-right {
+        align-items: center;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .hero-title {
+        font-size: 28px;
+      }
+
+      .tour-search-bar {
+        flex-direction: column;
+        border-radius: 12px;
+        padding: 12px;
+        gap: 10px;
+        width: 90%;
+      }
+
+      .select-wrapper {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #d0d7de;
+      }
+
+      .btn-find {
+        width: 100%;
+      }
+
+      .offers-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <!-- Top Blue Bar -->
+    <div class="top-bar">
+      <div class="container top-bar-inner">
+        <a href="#" class="logo">TRAVEL AGENCY</a>
+
+        <div class="top-right">
+          <div class="utility-row">
+            <a href="#" class="find-us">
+              <i class="fas fa-map-marker-alt"></i> FIND US
+            </a>
+            <form class="search-box">
+              <input type="text" placeholder="Search">
+              <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+          </div>
+          <div class="toll-free">
+            CALL US TOLL FREE! <span>1-800-987-9898</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="main-nav">
+      <div class="container">
+        <ul class="nav-links">
+          <li><a href="#" class="active">HOME</a></li>
+          <li><a href="#">TOURS</a></li>
+          <li><a href="#">ABOUT US</a></li>
+          <li><a href="#">DISCOVER</a></li>
+          <li><a href="#">EVENTS</a></li>
+          <li><a href="#">REWARDS</a></li>
+          <li><a href="#">TRAVEL BLOG</a></li>
+          <li><a href="#">CONTACT US</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero">
+    <div class="hero-overlay">
+      <div class="container hero-content">
+        <p class="hero-subtitle">LET US TAKE YOU TO YOUR</p>
+        <h1 class="hero-title">DREAM DESTINATIONS</h1>
+
+        <!-- Search Filter Bar -->
+        <form class="tour-search-bar">
+          <div class="select-wrapper">
+            <select name="region">
+              <option value="asia" selected>ASIA</option>
+              <option value="europe">EUROPE</option>
+              <option value="america">AMERICA</option>
+            </select>
+          </div>
+
+          <div class="select-wrapper">
+            <select name="country">
+              <option value="all" selected>ALL COUNTRIES</option>
+              <option value="india">INDIA</option>
+              <option value="thailand">THAILAND</option>
+              <option value="japan">JAPAN</option>
+            </select>
+          </div>
+
+          <div class="select-wrapper">
+            <select name="budget">
+              <option value="" selected>YOUR BUDGET ($)</option>
+              <option value="1000">Under $1,000</option>
+              <option value="2500">$1,000 - $2,500</option>
+              <option value="5000">$2,500+</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-find">FIND YOUR TOURS</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BEST OFFERS SECTION ================= -->
+  <section class="best-offers">
+    <div class="container">
+      <div class="section-header">
+        <h2>BEST OFFERS</h2>
+        <p>CHECK OUT OUR TOP-RATED TOURS</p>
+      </div>
+
+      <!-- Tour Cards Grid -->
+      <div class="offers-grid">
+        <div class="offer-card">
+          <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=600&q=80" alt="London Eye">
+          <div class="offer-info">
+            <h3>LONDON, UK</h3>
+            <span class="price">$1,299</span>
+          </div>
+        </div>
+
+        <div class="offer-card">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Tropical Beach">
+          <div class="offer-info">
+            <h3>MALDIVES</h3>
+            <span class="price">$1,850</span>
+          </div>
+        </div>
+
+        <div class="offer-card">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600&q=80" alt="Paris">
+          <div class="offer-info">
+            <h3>PARIS, FRANCE</h3>
+            <span class="price">$1,499</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
